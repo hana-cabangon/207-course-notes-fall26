@@ -247,3 +247,8 @@ self-destructs later so a stranger can't randomly stumble into your account year
   files, and creating or updating branches.
   - **Read-only:** You can download, view, and `git clone` or `git pull` files from the repo, but GitHub will reject any
   `git push`, file edits, or branch deletions with a 403 error.
+
+## Compiling & Running Code in IntelliJ
+- `pom.xml` stands for Project Object Model, and it is the XML configuration/build file Apache Maven uses to build, compile,
+test, and package a Java project.
+  - Right click the file > Add as Maven Project > allows you to now run your code
