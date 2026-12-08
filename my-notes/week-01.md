@@ -217,3 +217,33 @@ variables, literals, or expressions (e.g., Variable count --> count = 5, literal
   object.
     - PRO: allows primitives to be used as objects which is useful if an Object input is needed.
     - CON: they use extra memory and speed overhead.
+
+## GitHub & Token Creation Info
+- **Token naming convention:** `<scope-or-repo>-<purpose>-<device-or-tool>`
+  - Example: `207-course-notes-git-macbook`
+
+
+- **Classic token = a master key to your entire apartment building.** Anyone holding it can enter every repository you
+own, change settings, or even delete repos.
+  - Best use case: when a specific feature isn't supported by fine-grained tokens, fallback is classic.
+
+
+- **Fine-grained tokens = a keycard for just one room.** You pick the exact repository and the exact action (like just
+pushing code), so it can't touch anything else.
+  - Best use case: only need to push and pull code for a specific repo.
+
+
+- **Expiration:** Think of a token like a password written on a sticky note. If you accidentally push it to a public
+repo or someone gets access to an old laptop, a "No expiration" key works forever until you remember to cancel it.
+Giving it an expiration date (like 90 days or 1 year) guarantees that even if you forget about it, the key automatically
+self-destructs later so a stranger can't randomly stumble into your account years down the road.
+  - Best practice: ALWAYS set an expiration!
+  
+
+
+- **Repository Permissions:** If just using GitHub for the basic version control functions, select `Contents` > dropdown
+`Read and write`.
+  - **Read and write:** You can both read the repo and modify its contents—meaning `git push`, adding/updating/deleting
+  files, and creating or updating branches.
+  - **Read-only:** You can download, view, and `git clone` or `git pull` files from the repo, but GitHub will reject any
+  `git push`, file edits, or branch deletions with a 403 error.
