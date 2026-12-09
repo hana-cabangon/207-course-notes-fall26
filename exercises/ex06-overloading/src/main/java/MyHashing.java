@@ -66,7 +66,7 @@ public class MyHashing {
   public int hash(char value) {
     // TODO
     // SOLUTION:
-    int oldSeed = this.seed;
+    int oldSeed = this.seed; // 'this.' is optional, same with the next line since there is no parameter similarly named seed.
     this.seed = value; // no need to cast! Java automatically widens char to int, so it compiles cleanly.
     return (oldSeed + this.seed) % MODULO;
   }
