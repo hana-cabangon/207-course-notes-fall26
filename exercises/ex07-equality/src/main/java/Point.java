@@ -25,15 +25,19 @@ public class Point {
    * @param x the x-coordinate
    * @param y the y-coordinate
    */
+  // CONSTRUCTOR -> as no return type!
+  // NOTE! It does not mean its saving the object as (x,y) -> it's saving an object in memory with 2 fields, that's it.
   public Point(int x, int y) {
     this.x = x;
     this.y = y;
   }
 
+  // METHOD
   public int getX() {
     return x;
   }
 
+  // METHOD
   public int getY() {
     return y;
   }
@@ -47,7 +51,8 @@ public class Point {
   @Override
   public String toString() {
     // TODO
-    return "";
+    // SOLUTION:
+    return "(" + String.valueOf(x) + ", " + String.valueOf(y) + ")";
   }
 
   /**
@@ -60,8 +65,25 @@ public class Point {
   public boolean equals(Object o) {
     // TODO: check that o is a Point (use `instanceof`), cast it, and compare
     //       the x and y fields.
-    return false;
-  }
+
+    // SOLUTION:
+
+    // 1. Check if they're the same object
+    if (this == o) {
+      return true;
+    }
+
+    // 2. Check if it's not even a Point
+    if (!(o instanceof Point)) {
+      return false;
+    }
+
+    // 3. If it's a Point, we have to cast down its Object label to Point because type Object doesn't have x/y fields
+    Point newPoint = (Point) o; // casting DOWN
+    return this.x == newPoint.x && this.y == newPoint.y;
+    }
+//  INCORRECT: return this.x == o.x && this.y == o.y
+//  Because even though every Point is an Object, not every Object is a point; no x/y fields.
 
   /**
    * Returns a hash code consistent with {@link #equals(Object)} — equal points
@@ -72,6 +94,8 @@ public class Point {
   @Override
   public int hashCode() {
     // TODO: Objects.hash(x, y) is an easy way to combine the fields.
-    return 0;
+    // SOLUTION:
+    return Objects.hash(x, y); // Objects is a subclass of Object that contains static method .hash()
+    // Check Java API doc -> hash just takes a sequence of input values
   }
 }
