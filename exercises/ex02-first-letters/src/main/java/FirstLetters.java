@@ -26,6 +26,27 @@ public class FirstLetters {
      */
     public static String firstLetters(String words) {
         // TODO: complete
-        return "";
+
+
+        // SOLUTION: Uses StringBuilder for less memory usage
+        StringBuilder finalString = new StringBuilder();
+        String[] stringList = words.split(" ");
+
+        for (int i = 0; i < stringList.length; i++) {
+            String currentWord = stringList[i];
+            finalString.append(currentWord.charAt(0));
+        }
+        return finalString.toString();
+
+
+        // ALTERNATE SOLUTION: However uses up  more memory
+//        String finalString = "";
+//
+//        String[] stringList = words.split(" "); // stringList = [Idol, Long, Oolong,...]
+//            for (int i = 0; i < stringList.length; i++) {
+//                String currentword = stringList[i];
+//                finalString = finalString + currentword.charAt(0);
+//        }
+//        return finalString;
     }
 }
