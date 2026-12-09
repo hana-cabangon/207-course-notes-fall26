@@ -8,8 +8,10 @@
  *
  * Relevant reading: 2.5. Overloading / comparing objects.
  */
+// Comparable<Word> is an interface!
 public class Word implements Comparable<Word> {
 
+  // Declaring the instance variable (field)
   private final String text;
 
   /**
@@ -17,10 +19,13 @@ public class Word implements Comparable<Word> {
    *
    * @param text the word's text
    */
+
+  // CONSTRUCTOR (initializing the instance variable)
   public Word(String text) {
     this.text = text;
   }
 
+  // METHOD
   public String getText() {
     return text;
   }
@@ -38,6 +43,13 @@ public class Word implements Comparable<Word> {
   public int compareTo(Word other) {
     // TODO: String has a .length() method. The difference of the two lengths is
     //       already negative / zero / positive in the right cases.
-    return 0;
+    // SOLUTION:
+    // NOTE! Calling a method requires parenthesis such as .getText().length() NOT just .getText.length()
+    if (this.getText().length() == other.getText().length()) {
+      return 0;
+    } else if (this.getText().length() < other.getText().length()) {
+      return -1; // instructions say to return any positive/negative value, not necessarily the diff
+    }
+    return 1;
   }
 }
