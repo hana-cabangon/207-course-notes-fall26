@@ -20,6 +20,8 @@ public class MyHashing {
   /** Creates a MyHashing whose seed starts at 0. */
   public MyHashing() {
     // TODO: this constructor takes no arguments; leave the seed at its default.
+    // SOLUTION:
+    this.seed = 0;
   }
 
   /**
@@ -29,6 +31,8 @@ public class MyHashing {
    */
   public MyHashing(int seed) {
     // TODO: store the parameter in this object's seed field.
+    // SOLUTION:
+    this.seed = seed;
   }
 
   /**
@@ -39,7 +43,16 @@ public class MyHashing {
    */
   public int hash(int value) {
     // TODO
-    return 0;
+    // SOLUTION:
+    // 1. Save the seed currently stored on this object (initial constructor seed on
+    //    the first call, or the most recent hash value on later calls).
+    int oldSeed = this.seed;
+
+    // 2. Update this object's own seed field directly (do not create a new MyHashing object).
+    this.seed = value; // "store" means reassignment!!
+
+    // 3. Return the previous seed value.
+    return oldSeed;
   }
 
   /**
@@ -52,7 +65,10 @@ public class MyHashing {
    */
   public int hash(char value) {
     // TODO
-    return 0;
+    // SOLUTION:
+    int oldSeed = this.seed;
+    this.seed = value; // no need to cast! Java automatically widens char to int, so it compiles cleanly.
+    return (oldSeed + this.seed) % MODULO;
   }
 
   /**
@@ -65,6 +81,15 @@ public class MyHashing {
    */
   public static int hash(String value) {
     // TODO: String.toCharArray() may help.
-    return 0;
+    // Char Array looks like -> ['1','2','3','4'...] with single quotes because they are char's!
+    // SOLUTION:
+    int sum = 0;
+    char[] array = value.toCharArray();
+    for (int i = 0; i < array.length; i++) {
+      sum += array[i]; // the array contains chars which works seamlessly for math operations, no need to reference them as ints
+    }
+    return sum;
   }
 }
+
+// NOTE! There is no 'main' method hence you can't run this file! You can run the test file to see corrections.
