@@ -252,3 +252,28 @@ self-destructs later so a stranger can't randomly stumble into your account year
 - `pom.xml` stands for Project Object Model, and it is the XML configuration/build file Apache Maven uses to build, compile,
 test, and package a Java project.
   - Right click the file > Add as Maven Project > allows you to now run your code
+
+## Week 1 Exercise Notes
+- **Exercise 1 (Odd-index sum):**
+  - When implementing a local method, remember to declare the local variable with type and intialization.
+
+
+- **Exercise 2 (First letters):**
+  - If possible, use `StringBuiler` for less memory. If you must output `String`, use `.toString()` to convert it back.
+
+
+- **Exercise 3 (Aliasing and side effects):** 
+  - Creating a new array makes an empty array with default values: `int[] copy = new int[4];` produces `[0,0,0,0]`
+  - Mutating the original array object: `arr[i] += amount`
+  - Copying the original array object with the changes: `copy[i] = arr[i] + amount;`
+
+
+- **Exercise 4 (Digital sum):**
+  - Arrays use a field (`arr.length`, no parentheses), while String and other classes with a length() method need 
+  parentheses (`s.length()`). 
+  - **Non-static (instance) methods** are called on an object instance, whereas **static methods** are called on the
+  class itself e.g., `Integer.toString(n)` 
+    - **Autoboxing** converts a primitive into its wrapper object (`Integer obj = n;`).
+    - **Unboxing** converts a wrapper object back into a primitive (`int x = obj;`). 
+  - Primitives do not support indexing, and only arrays use [] syntax (`arr[i]`). Strings use `.charAt(i)` and lists 
+  use `.get(i)`
