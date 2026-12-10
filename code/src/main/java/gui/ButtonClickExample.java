@@ -22,30 +22,42 @@ public class ButtonClickExample {
   public static void main(String[] args) {
     SwingUtilities.invokeLater(
         () -> {
-          JPanel firstNamePanel = new JPanel();
-          JTextField firstNameField = new JTextField(10);
-          firstNamePanel.add(new JLabel("First Name:"));
-          firstNamePanel.add(firstNameField);
+            JPanel firstNamePanel = new JPanel();
+            JTextField firstNameField = new JTextField(10);
+            firstNamePanel.add(new JLabel("First Name:"));
+            firstNamePanel.add(firstNameField);
 
-          JPanel lastNamePanel = new JPanel();
-          JTextField lastNameField = new JTextField(10);
-          lastNamePanel.add(new JLabel("Last Name:"));
-          lastNamePanel.add(lastNameField);
+            JPanel lastNamePanel = new JPanel();
+            JTextField lastNameField = new JTextField(10);
+            lastNamePanel.add(new JLabel("Last Name:"));
+            lastNamePanel.add(lastNameField);
 
-          JPanel buttonPanel = new JPanel();
-          JButton submit = new JButton("Submit");
-          buttonPanel.add(submit);
-          buttonPanel.add(new JButton("Cancel"));
+            JPanel buttonPanel = new JPanel();
+            JButton submit = new JButton("Submit");
+            buttonPanel.add(submit);
+            // buttonPanel.add(new JButton("Cancel")); -> We can't do this in one step because later we need
+            // a variable 'cancel' to reference when creating the ActionListener.
+            JButton cancel = new JButton("Cancel");
+            buttonPanel.add(cancel);
 
-          submit.addActionListener(
-              new ActionListener() {
-                @Override
-                public void actionPerformed(ActionEvent e) {
-                  String firstName = firstNameField.getText();
-                  String lastName = lastNameField.getText();
-                  JOptionPane.showMessageDialog(null, "Hello " + firstName + " " + lastName);
-                }
-              });
+            submit.addActionListener(
+                    new ActionListener() {
+                        @Override
+                        public void actionPerformed(ActionEvent e) {
+                            String firstName = firstNameField.getText();
+                            String lastName = lastNameField.getText();
+                            JOptionPane.showMessageDialog(null, "Hello " + firstName + " " + lastName);
+                        }
+                    });
+
+            cancel.addActionListener(
+                    new ActionListener() {
+                        @Override
+                        public void actionPerformed(ActionEvent e) {
+                            firstNameField.setText(""); // sets the field to empty String
+                            lastNameField.setText("");
+                        }
+                    });
 
           JPanel mainPanel = new JPanel();
           mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));

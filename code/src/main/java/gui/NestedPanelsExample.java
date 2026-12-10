@@ -39,7 +39,7 @@ public class NestedPanelsExample {
 
           JFrame frame = new JFrame("Nested Panels Example");
           frame.setContentPane(mainPanel);
-          frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+          frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE); // terminate the entire JVM/program when user clicks the window's close (`X`) button
           frame.pack();
           frame.setVisible(true);
         });
