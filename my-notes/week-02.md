@@ -105,3 +105,82 @@ names = new ArrayList<>(); // not allowed — reassignment is forbidden
 ```
 - `final` methods cannot be overridden by subclasses
 - `final` classes cannot be subclassed
+
+## Week 2 Exercise Notes
+- **Exercise 6 (Overloading):**
+  - **Constructor vs. Method:** Constructors never have a return type meanwhile methods do. (In exercise 6, we are
+  working with 2 constructors).
+  - **Casting `char` to `int`?:** Java automatically widens char to int, so it compiles cleanly without needing a cast.
+  - NOTE! There is no 'main' method in MyHashing hence you can't run this file! You can run the test file to see
+  corrections though.
+  - **When to use `this.` vs. just typing the field name:**
+    - `this.x` always refers to the instance field `x` stored on the current object. 
+    - `x` (by itself) refers to the closest matching name in scope—checking local variables or parameters first,
+    and only using the instance field x if no local variable or parameter has that name.
+  - **Field** = instance or `static` variables declared inside the class body.
+  - **Parameters** = declared inside a method or constructor header.
+```java
+public class Counter {
+
+    private int count; // field
+
+    public Counter(int count) {
+        // Parameter 'count' shadows field 'count' -> 'this.count' is required
+        this.count = count; 
+    }
+
+    public void add(int amount) {
+        // No variable named 'count' here in method add -> 'count' and 'this.count' mean the same thing
+        count += amount;
+    }
+
+    public void resetTo(int count) {
+        // Parameter 'count' shadows field 'count' again -> 'this.count' is required
+        this.count = count;
+    }
+```
+
+
+- **Exercise 7 (Equality):**
+  - NOTE! There is a subclass named `Objects`, whose superclass is `Object`
+  - Casting is important! Remember that every subclass is an Object but not every Object is a subclass.
+  - In Exercise 7, to complete the comparison, we have to access object Point-specific fields that Object cannot access:
+```java
+@Override
+public boolean equals(Object o) {
+    
+    ...
+  
+    Point newPoint = (Point) o; // casting DOWN o to be of type Point
+    return this.x == newPoint.x && this.y == newPoint.y;
+//  return this.x == o.x && this.y == o.y -> INCORRECT (`Object` has no `x`/`y` field)
+    }
+}
+```
+**if-loop template:**
+```java
+if (condition1) {
+    // runs if condition1 is true
+} else if (condition2) {
+    // runs only if condition1 was false AND condition2 is true
+} else {
+    // runs if none of the above were true
+}
+```
+
+
+- **Exercise 8 (Comparable):**
+  - In Exercise 8, we are implementing a class `Word` which is implementing INTERFACE `Comparable<Word>`
+  - Flow of class body implementation:
+    - #1 Declare the instance variables (fields) & static variables
+    - #2 Use the constructor (if necessary) to initialize them
+  - NOTE! Calling a method requires parenthesis such as `.getText().length()` NOT just `.getText.length()`
+
+
+- **Exercise 9 (Instance counter):**
+  - Types of Java Statements:
+    - **Simple assignment (`x = y;`):** Evaluates `y` and assigns that value to `x`.
+    - **Compound assignment (`+=`, `-=`, `*=`, `/=`, `%=`):** Combines an arithmetic or bitwise operator with assignment.
+    - **Increment/decrement (`count++;`/`count--;`):** Shorthand increment expression that increases or decreases by 1.
+    - **Return statement (`return count;`):** Exits a method and optionally sends a value back to the caller.
+
