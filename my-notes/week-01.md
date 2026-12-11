@@ -168,6 +168,13 @@ copy[0] = row; // changes copy only
 copy[1][1] = -99999; // changes copy only
 ```
 
+## 1.8.1 if Statements
+**Java / Python:**
+- `&&` = `and`
+- `||` = `or`
+- `!` = `not`
+
+
 ## 1.8.2.1. Enhanced for-loops
 - **Enhanced for-loops:** Best use case is when you care about what each element is, not where it sits in the array (e.g., 
 counting how many 'a' characters are in a char array, sum all prices in a lsit, or print every name).
