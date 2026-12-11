@@ -73,3 +73,7 @@ public class ButtonClickExample {
         });
   }
 }
+
+// NOTE! All UI and button setup is inside 'main', making it a standalone demo rather than a reusable component.
+// Even without a written constructor, Java provides a default no-arg constructor (`public ButtonClickExample() {}`),
+// so it can still be instantiated (though running `main` does not instantiate it).

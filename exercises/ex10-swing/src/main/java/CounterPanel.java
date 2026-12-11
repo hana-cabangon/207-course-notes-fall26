@@ -3,6 +3,8 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.SwingUtilities;
+import java.awt.event.ActionListener;
+import java.awt.event.ActionEvent;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — handling button clicks.
@@ -26,12 +28,24 @@ public class CounterPanel extends JPanel {
 
   /** Builds the panel and wires up the button. */
   public CounterPanel() {
-    add(label);
+    add(label); // equivalent to this.add(label) -> we're assigning child components into a container
     add(button);
+
     // TODO: add an action listener to `button` (see Chapter 4.3:
     //       button.addActionListener(...)). When the button is clicked, its
     //       actionPerformed should increment `count` and then call
     //       label.setText("Count: " + count) so the label shows the new total.
+
+    // SOLUTION:
+    button.addActionListener(
+            new ActionListener() {
+                @Override
+                public void actionPerformed(ActionEvent e) {
+                    count += 1;
+                    label.setText("Count: " + count);
+                }
+            }
+    );
   }
 
   /**
@@ -64,3 +78,5 @@ public class CounterPanel extends JPanel {
         });
   }
 }
+
+// NOTE! The button and panel implementations happen outside of 'main' and cant be instantiated. It was built to be reused!
