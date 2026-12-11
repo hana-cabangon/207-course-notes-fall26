@@ -19,6 +19,8 @@ public class Box<T> {
    */
   public void set(T item) {
     // TODO: store item in this box's field (mind the shadowing — use `this`).
+    // SOLUTION:
+    this.item = item;
   }
 
   /**
@@ -28,7 +30,8 @@ public class Box<T> {
    */
   public T get() {
     // TODO
-    return null;
+    // SOLUTION:
+    return this.item; // if the value is null it will automatically be returned, no need for if-statements.
   }
 
   /**
@@ -38,7 +41,14 @@ public class Box<T> {
    */
   public boolean isEmpty() {
     // TODO
-    return false;
+    // SOLUTION
+    return this.item == null; // this is a boolean expression
+
+    // OR:
+//    if (this.item == null) {
+//      return true;
+//    }
+//    return false;
   }
 
   /**
@@ -53,6 +63,26 @@ public class Box<T> {
    */
   public static <T extends Comparable<T>> T max(T a, T b) {
     // TODO: use a.compareTo(b) to decide which to return.
+
+    // REMEMBER! .compareTo() and .compare return either a negative, positive, or zero int which signifies the order relative
+    // to each other (NEGATIVE = a comes before b, ZERO = a and b rank the same, POSITIVE = a comes after b)
+
+    // SOLUTION:
+    int result = a.compareTo(b);
+
+    if (result > 0) {
+      return a;
+    } else if (result < 0) {
+      return b;
+    }
     return a;
+
+    // SOLUTION: but doesn't prevent NullPointerException as well as repetitive comparison logic
+//    if (a.compareTo(b) > 0) {
+//      return a;
+//    } else if (a.compareTo(b) < 0) {
+//      return b;
+//    }
+//    return a; // if both a and b are equal
   }
 }
