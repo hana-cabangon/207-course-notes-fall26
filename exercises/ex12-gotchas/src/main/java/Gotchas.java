@@ -29,7 +29,8 @@ public class Gotchas {
    */
   public void setName(String name) {
     // TODO: assign the parameter to the FIELD (hint: use `this`).
-    name = name;
+    // SOLUTION:
+    this.name = name; // this.name = field variable VS. name = parameter passed
   }
 
   /**
@@ -43,8 +44,28 @@ public class Gotchas {
   public static int[][] deepCopy(int[][] grid) {
     // TODO: build a new outer array and copy EACH inner array too, so that
     //       nothing is shared with `grid`.
-    return grid.clone();
+
+    // SOLUTION: No null grid check
+//    int[][] outerCopy = grid.clone(); // outer array is independent, but inner arrays are still shared
+//    for (int i = 0; i < outerCopy.length; i++) {
+//      outerCopy[i] = grid[i].clone();
+//      }
+//    return outerCopy;
+
+    // ALTERNATE SOLUTION: To check for null grids passed
+    if (grid == null) {
+      return null;
+    }
+    int[][] outerCopy = grid.clone(); // creates outer array copy
+    for (int i = 0; i < outerCopy.length; i++) {
+      if (outerCopy[i] == null) {
+        outerCopy[i] = null;
+      }
+      outerCopy[i] = grid[i].clone(); // creates inner array copy
+    }
+    return outerCopy;
   }
+  // IF we were tasked to create copies of the objects within the inner arrays then we'd need 2 for-loops!
 
   /**
    * Returns whether two Integers represent the same int value (Chapter 5.3:
@@ -58,6 +79,22 @@ public class Gotchas {
    */
   public static boolean sameValue(Integer a, Integer b) {
     // TODO: compare the VALUES, not the references.
-    return a == b;
+    // SOLUTION:
+    return java.util.Objects.equals(a, b); // safest option to avoid NullPointerException
+
+    // return a.equals(b);
+    //  -> TRAP! If one or both of the values is null, it throws NullPointerException
+
+    // UNBOXING explicitly (using the Integer method .intValue() to convert back to primitive)
+    // return a.intValue() == b.intValue();
+    //  -> could still result in NullPointerException
+
+    // UNBOXING implicitly (compiler automatically inserts .intValue() BTS, so this implementation still runs)
+    // int aa = a;
+    // int bb = b;
+    // return aa == bb;
+    //  -> could still result in NullPointerException
   }
 }
+
+// NOTE! No 'main' method hence there is nothing to run here, test implementation by running the test file.
