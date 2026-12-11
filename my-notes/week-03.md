@@ -39,7 +39,7 @@ class Corn extends Plant implements Edible, Washable {
 }
 ```
 
-## 3.3.1. Consrtuctors with super
+## 3.3.1. Constructors with super
 - **Parent runs first:** A subclass constructor always runs a parent constructor first (as the very first statement) so
 inherited fields are initialized before subclass fields. 
 - **Implicit super() vs. error:** If you don't write a super(...) call, Java inserts super() (zero arguments). 

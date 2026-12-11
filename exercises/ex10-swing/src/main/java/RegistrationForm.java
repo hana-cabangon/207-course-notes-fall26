@@ -1,10 +1,5 @@
 import java.awt.FlowLayout;
-import javax.swing.JButton;
-import javax.swing.JFrame;
-import javax.swing.JLabel;
-import javax.swing.JPanel;
-import javax.swing.JTextField;
-import javax.swing.SwingUtilities;
+import javax.swing.*;
 
 /**
  * Exercise (Chapter 4: GUIs with Swing) — matching a layout.
@@ -32,14 +27,28 @@ public class RegistrationForm {
    * @return the form's root panel
    */
   public static JPanel buildForm() {
-    JPanel panel = new JPanel(new FlowLayout());
-    panel.add(new JLabel("First name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JLabel("Last name:"));
-    panel.add(new JTextField(12));
-    panel.add(new JButton("Submit"));
-    panel.add(new JButton("Cancel"));
-    return panel;
+    // First name row panel (Horizontal stacking)
+    JPanel firstNamePanel = new JPanel(new FlowLayout()); // OR new JPanel() --> already uses FlowLayout by default!
+    firstNamePanel.add(new JLabel("First name:"));
+    firstNamePanel.add(new JTextField(12));
+
+    // Last name row panel (Horizontal stacking)
+    JPanel lastNamePanel = new JPanel(new FlowLayout());
+    lastNamePanel.add(new JLabel("Last name:"));
+    lastNamePanel.add(new JTextField(12));
+
+    // Submit/Cancel buttons row panel (Horizontal stacking)
+    JPanel buttonPanel = new JPanel(new FlowLayout());
+    buttonPanel.add(new JButton("Submit"));
+    buttonPanel.add(new JButton("Cancel"));
+
+    // Now that we've created all the separate panels above, we need to contain everything in one main panel
+    JPanel mainPanel = new JPanel(new FlowLayout());
+    mainPanel.setLayout(new BoxLayout(mainPanel, BoxLayout.Y_AXIS));
+    mainPanel.add(firstNamePanel);
+    mainPanel.add(lastNamePanel);
+    mainPanel.add(buttonPanel);
+    return mainPanel;
   }
 
   /** Shows the form in a window so you can compare it with the target picture. */
@@ -54,3 +63,6 @@ public class RegistrationForm {
         });
   }
 }
+
+// 'new FlowLayout()' --> places the components left-to-right (HORIZONTAL STACKING) in the order you call add(...),
+// wrapping onto the next row when a row runs out of horizontal space.
