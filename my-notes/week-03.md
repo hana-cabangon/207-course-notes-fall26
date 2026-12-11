@@ -97,7 +97,8 @@ class ChildFixed extends ParentWithArgs {
 `Arrays.sort(array)` can compare instances of your class and sort them automatically.
   - `Arrays.sort` delegates ordering decisions directly to `compareTo`, so whatever comparison logic `compareTo` defines is 
   the exact order `Arrays.sort` produces.
-- NOTE! All elements in the array must be mutually comparable/within the same class.
+  
+**NOTE! All elements in the array must be mutually comparable/within the same class.**
 ```java
         System.out.println(md1.compareTo(md2)); // -6 -> Compares only months! Only if the months are equal then it compares days.
         System.out.println(md2.compareTo(md1)); //  6
