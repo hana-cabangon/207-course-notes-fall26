@@ -30,7 +30,9 @@ public class Manager {
 
   // TODO: the type of this field is the problem — it names a concrete class
   //       rather than the abstraction. Change it to IWorker.
-  private Worker worker;
+
+  // SOLUTION:
+  private IWorker worker;
 
   /**
    * Sets the worker that this manager manages.
@@ -40,7 +42,9 @@ public class Manager {
   public void setWorker(IWorker worker) {
     // TODO: store the worker that was passed in, instead of ignoring it and
     //       hard-coding a new Worker.
-    this.worker = new Worker();
+
+    // SOLUTION:
+    this.worker = worker;
   }
 
   /**
