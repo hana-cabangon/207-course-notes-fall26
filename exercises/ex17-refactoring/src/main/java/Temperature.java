@@ -22,9 +22,9 @@ public class Temperature {
    *
    * @param celsius the temperature in degrees Celsius
    */
-  public Temperature(double celsius) {
+  private Temperature(double celsius) {
     this.celsius = celsius;
-  }
+  } // Make constructor private!
 
   /**
    * Returns this temperature in degrees Celsius.
@@ -52,7 +52,8 @@ public class Temperature {
    */
   public static Temperature fromCelsius(double celsius) {
     // TODO: return a Temperature for this Celsius value.
-    return null;
+    // SOLUTION:
+    return new Temperature(celsius); // Create the new object by calling the constructor
   }
 
   /**
@@ -65,6 +66,8 @@ public class Temperature {
   public static Temperature fromFahrenheit(double fahrenheit) {
     // TODO: convert Fahrenheit to Celsius, (fahrenheit - 32) * 5 / 9, and return
     //       a Temperature for it.
-    return null;
+    // SOLUTION:
+    double celsius = (fahrenheit - 32) * 5 / 9;
+    return fromCelsius(celsius);
   }
 }
