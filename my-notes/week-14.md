@@ -72,3 +72,31 @@ A string will match the regex without anchors, as long as any substring containe
 referring to it as a **literal character** (backslash required `\.`)
 - **Inside [...]** --> special characters lose their special meaning, they're just **literal characters** (`[.$%?]` -->
 means pick one of `.`/`$`/`%`/`?`)
+
+**Standard pattern for pulling every matching substring out of a larger `String` using `Pattern` and `Matcher`:**
+```java
+List<String> results = new ArrayList<>();
+Matcher matcher = SOME_PATTERN.matcher(text);
+while (matcher.find()) { // loop that keeps jumping to the next matching substring inside `text`
+  results.add(matcher.group());
+}
+return results;
+
+// NOTE! method 'matcher' has to be called on a `Pattern` instance and then method `find` must be called on a `Matcher` instance
+```
+
+**Object Types**
+- **`Pattern`:** Holds the compiled regex pattern/rules (compiled once via `Pattern.compile(...)`).
+```java
+Pattern courseCodePattern = Pattern.compile("[A-Z]{3}\\d{3}");
+```
+
+- **`Matcher`:** Connects that compiled `Pattern` to the raw input `String` you pass into `.matcher(text)` and tracks the
+scanning progress/matches across that text.
+```java
+String text = "Take CSC207 or ECO220";
+Matcher matcher = courseCodePattern.matcher(text);
+```
+
+
+
