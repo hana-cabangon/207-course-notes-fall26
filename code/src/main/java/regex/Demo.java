@@ -19,12 +19,12 @@ public class Demo {
     System.out.println(isSame);
 
     // You can do an individual match in one easy line:
-    System.out.println(Pattern.matches("a*b", "aaaaab"));
+    System.out.println(Pattern.matches("a*b", "aaaaab")); // prints `true`
 
     // Notice that it automatically anchors
     // That is, it is equivalent to ^a*b$
-    System.out.println(Pattern.matches("a*b", "baaaaab"));
-    System.out.println();
+    System.out.println(Pattern.matches("a*b", "baaaaab")); // prints `false`
+    System.out.println(); // prints a newline with no text
 
     // If you plan to reuse a pattern, it's more efficient
     // to let Java build the matching infrastructure once and
@@ -32,7 +32,7 @@ public class Demo {
     Pattern p = Pattern.compile("CSC[0-9][0-9][0-9]H1([FS])");
     Matcher m = p.matcher("CSC207H1S");
     System.out.println("Does CSC207H1S match " + p + " ?");
-    System.out.println(m.matches());
+    System.out.println(m.matches()); // prints `true`
 
     // Here we reuse that (under the hood) infrastructure.
     System.out.println("Does CSC199H1Y match " + p + " ?");

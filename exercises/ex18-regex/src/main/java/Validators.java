@@ -21,7 +21,8 @@ public class Validators {
    */
   public static boolean isEmail(String input) {
     // TODO: return input.matches("...") with an appropriate pattern.
-    return false;
+    // SOLUTION:
+    return input.matches("[\\w.%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}"); // Regex in Java
   }
 
   /**
@@ -34,8 +35,11 @@ public class Validators {
    */
   public static boolean isPhoneNumber(String input) {
     // TODO
-    return false;
+    // SOLUTION:
+    return input.matches("\\d{3}\\-\\d{3}\\-\\d{4}"); // no square brackets really needed since \d = [0-9]
   }
+  // IF we wanted to repeat the first 3 digits in place of the second group of 3 digits...
+  // regex: "(\\d{3})\\-\\1\\-\\d{4}"
 
   /**
    * Returns whether {@code input} is a legal Java variable name: it starts with
@@ -47,6 +51,7 @@ public class Validators {
    */
   public static boolean isJavaVariableName(String input) {
     // TODO
-    return false;
+    // SOLUTION:
+    return input.matches("[a-zA-Z_$][\\w$]*");
   }
 }
